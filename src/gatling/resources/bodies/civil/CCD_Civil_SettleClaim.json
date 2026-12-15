@@ -1,0 +1,12 @@
+{
+  "data": {
+    "reasonForSettlingClaim": "Performance test settlement"
+  },
+  "event": {
+    "id": "SETTLE_CLAIM_UNSPEC",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}

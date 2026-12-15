@@ -1,0 +1,13 @@
+{
+  "data": {
+    "stayReason": "OTHER",
+    "stayDetails": "Performance test stay"
+  },
+  "event": {
+    "id": "STAY_CASE",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}

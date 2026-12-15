@@ -1,0 +1,16 @@
+{
+  "data": {
+    "discontinueClaim": {
+      "reasonForDiscontinuance": "SETTLEMENT",
+      "permissionGranted": "YES",
+      "courtGrantedPermission": "GRANTED"
+    }
+  },
+  "event": {
+    "id": "DISCONTINUE_CLAIM_CLAIMANT",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}

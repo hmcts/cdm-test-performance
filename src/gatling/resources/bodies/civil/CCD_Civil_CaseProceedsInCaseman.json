@@ -1,0 +1,15 @@
+{
+  "data": {
+    "claimProceedsInCaseman": {
+      "reason": "OTHER",
+      "other": "Performance test - case proceeds offline"
+    }
+  },
+  "event": {
+    "id": "CASE_PROCEEDS_IN_CASEMAN",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}
