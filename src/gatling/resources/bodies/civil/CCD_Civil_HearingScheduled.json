@@ -1,0 +1,24 @@
+{
+  "data": {
+    "hearingDate": "#{hearingDate}",
+    "hearingTimeHourMinute": "1000",
+    "hearingDuration": "ONE_HOUR",
+    "hearingLocation": {
+      "value": {
+        "code": "dcd89bb7-04bf-4f07-bd28-c4bd430140b6",
+        "label": "Central London County Court - Thomas More Building, Royal Courts of Justice, Strand, London - WC2A 2LL"
+      }
+    },
+    "listingOrRelisting": "LISTING",
+    "channel": "IN_PERSON",
+    "information": "Performance test hearing scheduled",
+    "hearingNoticeList": "OTHER"
+  },
+  "event": {
+    "id": "HEARING_SCHEDULED",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}

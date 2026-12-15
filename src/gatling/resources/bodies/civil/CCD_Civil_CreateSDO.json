@@ -1,0 +1,43 @@
+{
+  "data": {
+    "drawDirectionsOrderRequired": "No",
+    "claimsTrack": "fastTrack",
+    "fastTrackAltDisputeResolutionToggle": ["SHOW"],
+    "fastTrackVariationOfDirectionsToggle": ["SHOW"],
+    "fastTrackSettlementToggle": ["SHOW"],
+    "fastTrackDisclosureOfDocumentsToggle": ["SHOW"],
+    "fastTrackWitnessOfFactToggle": ["SHOW"],
+    "fastTrackSchedulesOfLossToggle": ["SHOW"],
+    "fastTrackCostsToggle": ["SHOW"],
+    "fastTrackTrialToggle": ["SHOW"],
+    "fastTrackMethodTrial": "IN_PERSON",
+    "fastTrackTrial": {
+      "date1": "#{hearingDate}",
+      "listFrom": "#{hearingDate}",
+      "dateTo": null
+    },
+    "fastTrackTrialBundleDocs": ["ELECTRONIC"],
+    "fastTrackTrialBundleType": "ELECTRONIC",
+    "fastClaim": "No",
+    "disposalHearingDisclosureOfDocuments": null,
+    "sdoR2Trial": null,
+    "fastTrackBuildingDispute": null,
+    "fastTrackClinicalNegligence": null,
+    "fastTrackCreditHire": null,
+    "fastTrackEmployersLiability": null,
+    "fastTrackHousingDisrepair": null,
+    "fastTrackPersonalInjury": null,
+    "fastTrackRoadTrafficAccident": null,
+    "fastTrackStatementOfTruth": {
+      "name": "Civil Caseworker",
+      "role": "Caseworker"
+    }
+  },
+  "event": {
+    "id": "CREATE_SDO",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}
