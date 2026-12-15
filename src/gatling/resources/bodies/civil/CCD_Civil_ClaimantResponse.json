@@ -1,0 +1,57 @@
+{
+  "data": {
+    "applicant1ProceedWithClaim": "Yes",
+    "applicant1DQ": {
+      "applicant1DQFileDirectionsQuestionnaire": {
+        "explainedToClient": ["CONFIRM"],
+        "oneMonthStayRequested": "No",
+        "reactionProtocolCompliedWith": "Yes"
+      },
+      "applicant1DQDisclosureOfElectronicDocuments": {
+        "reachedAgreement": "Yes"
+      },
+      "applicant1DQDisclosureOfNonElectronicDocuments": {
+        "directionsForDisclosureProposed": "No"
+      },
+      "applicant1DQDisclosureReport": {
+        "disclosureFormFiledAndServed": "Yes",
+        "disclosureInstructionsProvided": "Yes"
+      },
+      "applicant1DQExperts": {
+        "expertRequired": "No"
+      },
+      "applicant1DQWitnesses": {
+        "witnessesToAppear": "No"
+      },
+      "applicant1DQLanguage": {
+        "evidence": "ENGLISH"
+      },
+      "applicant1DQHearing": {
+        "hearingLength": "ONE_DAY",
+        "unavailableDatesRequired": "No"
+      },
+      "applicant1DQRequestedCourt": {
+        "requestHearingAtSpecificCourt": "No"
+      },
+      "applicant1DQHearingSupport": {},
+      "applicant1DQVulnerabilityQuestions": {
+        "vulnerabilityAdjustmentsRequired": "No"
+      },
+      "applicant1DQFurtherInformation": {
+        "futureApplications": "No",
+        "otherInformationForJudge": "Performance test claimant response"
+      },
+      "applicant1DQStatementOfTruth": {
+        "name": "John Smith",
+        "role": "Solicitor"
+      }
+    }
+  },
+  "event": {
+    "id": "CLAIMANT_RESPONSE",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}

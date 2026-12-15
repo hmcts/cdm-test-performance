@@ -1,0 +1,88 @@
+{
+  "data": {
+    "respondent1": {
+      "type": "INDIVIDUAL",
+      "individualFirstName": "Steve",
+      "individualLastName": "Johnson",
+      "partyName": "Steve Johnson",
+      "partyTypeDisplayValue": "Individual",
+      "primaryAddress": {
+        "AddressLine1": "2 Perf Test Road",
+        "AddressLine2": "",
+        "AddressLine3": "",
+        "PostTown": "London",
+        "County": "",
+        "Country": "United Kingdom",
+        "PostCode": "EC1A 1AA"
+      }
+    },
+    "respondentSolicitor1OrganisationDetails": {
+      "organisationName": "Civil Damages Claims - Organisation 2",
+      "address": {
+        "AddressLine1": "2 Perf Test Road",
+        "PostTown": "London",
+        "PostCode": "EC1A 1AA",
+        "Country": "United Kingdom"
+      }
+    },
+    "respondent1ClaimResponseType": "FULL_DEFENCE",
+    "respondent1DQ": {
+      "respondent1DQFileDirectionsQuestionnaire": {
+        "explainedToClient": ["CONFIRM"],
+        "oneMonthStayRequested": "No",
+        "reactionProtocolCompliedWith": "Yes"
+      },
+      "respondent1DQDisclosureOfElectronicDocuments": {
+        "reachedAgreement": "Yes"
+      },
+      "respondent1DQDisclosureOfNonElectronicDocuments": {
+        "directionsForDisclosureProposed": "No"
+      },
+      "respondent1DQDisclosureReport": {
+        "disclosureFormFiledAndServed": "Yes",
+        "disclosureInstructionsProvided": "Yes"
+      },
+      "respondent1DQExperts": {
+        "expertRequired": "No"
+      },
+      "respondent1DQWitnesses": {
+        "witnessesToAppear": "No"
+      },
+      "respondent1DQLanguage": {
+        "evidence": "ENGLISH"
+      },
+      "respondent1DQHearing": {
+        "hearingLength": "ONE_DAY",
+        "unavailableDatesRequired": "No"
+      },
+      "respondent1DQRequestedCourt": {
+        "requestHearingAtSpecificCourt": "No"
+      },
+      "respondent1DQHearingSupport": {},
+      "respondent1DQVulnerabilityQuestions": {
+        "vulnerabilityAdjustmentsRequired": "No"
+      },
+      "respondent1DQFurtherInformation": {
+        "futureApplications": "No",
+        "otherInformationForJudge": "Performance test defendant response"
+      },
+      "respondent1DQStatementOfTruth": {
+        "name": "Steve Johnson",
+        "role": "Solicitor"
+      }
+    },
+    "respondent1DefenceResponseDocument": {
+      "file": null
+    },
+    "solicitorReferencesCopy": {
+      "respondentSolicitor1Reference": "PERF-TEST-DEFENDANT-REF"
+    }
+  },
+  "event": {
+    "id": "DEFENDANT_RESPONSE",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}
