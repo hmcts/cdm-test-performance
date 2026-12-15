@@ -1,0 +1,15 @@
+{
+  "data": {
+    "hearingFeePaymentDetails": {
+      "status": "SUCCESS",
+      "customerReference": "PERF-TEST-REF"
+    }
+  },
+  "event": {
+    "id": "HEARING_FEE_PAID",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}
