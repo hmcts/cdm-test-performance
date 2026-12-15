@@ -17,6 +17,8 @@ object Environment {
   val aacHost = "aac-manage-case-assignment-#{env}.service.core-compute-#{env}.internal"
   val definitionStoreUrl = "http://ccd-definition-store-api-#{env}.service.core-compute-#{env}.internal"
   val etCosUrl = "http://et-cos-#{env}.service.core-compute-#{env}.internal"
+  val paymentsUrl = "http://payment-api-#{env}.service.core-compute-#{env}.internal"
+  val civilUrl = "http://civil-service-#{env}.service.core-compute-#{env}.internal"
 
   val constantthinkTime = 7 //7
 
