@@ -1,0 +1,13 @@
+{
+  "data": {
+    "defendant1LIPAtClaimIssued": "No",
+    "defendant2LIPAtClaimIssued": "No"
+  },
+  "event": {
+    "id": "NOTIFY_DEFENDANT_OF_CLAIM_DETAILS",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}
