@@ -1,0 +1,100 @@
+{
+  "data": {
+    "claimStarted": "Yes",
+    "solicitorReferences": {
+      "applicantSolicitor1Reference": "PERF-TEST-CLAIMANT-REF",
+      "respondentSolicitor1Reference": "PERF-TEST-DEFENDANT-REF"
+    },
+    "courtLocation": {
+      "applicantPreferredCourtLocationList": {
+        "value": {
+          "code": "dcd89bb7-04bf-4f07-bd28-c4bd430140b6",
+          "label": "Central London County Court - Thomas More Building, Royal Courts of Justice, Strand, London - WC2A 2LL"
+        }
+      }
+    },
+    "applicant1": {
+      "type": "INDIVIDUAL",
+      "individualFirstName": "John",
+      "individualLastName": "Smith",
+      "individualDateOfBirth": "1980-01-01",
+      "partyName": "John Smith",
+      "partyTypeDisplayValue": "Individual",
+      "primaryAddress": {
+        "AddressLine1": "1 Perf Test Street",
+        "AddressLine2": "",
+        "AddressLine3": "",
+        "PostTown": "London",
+        "County": "",
+        "Country": "United Kingdom",
+        "PostCode": "SW1A 1AA"
+      }
+    },
+    "applicant1LitigationFriendRequired": "No",
+    "applicantSolicitor1CheckEmail": {
+      "email": "hmcts.civil+organisation.1.solicitor.1@gmail.com",
+      "correct": "No"
+    },
+    "applicantSolicitor1UserDetails": {
+      "email": "hmcts.civil+organisation.1.solicitor.1@gmail.com"
+    },
+    "applicant1OrganisationPolicy": {
+      "OrgPolicyCaseAssignedRole": "[APPLICANTSOLICITORONE]",
+      "Organisation": {
+        "OrganisationID": "XAX0MN3"
+      }
+    },
+    "applicantSolicitor1ServiceAddressRequired": "No",
+    "addApplicant2": "No",
+    "respondent1": {
+      "type": "INDIVIDUAL",
+      "individualFirstName": "Steve",
+      "individualLastName": "Johnson",
+      "partyName": "Steve Johnson",
+      "partyTypeDisplayValue": "Individual",
+      "primaryAddress": {
+        "AddressLine1": "2 Perf Test Road",
+        "AddressLine2": "",
+        "AddressLine3": "",
+        "PostTown": "London",
+        "County": "",
+        "Country": "United Kingdom",
+        "PostCode": "EC1A 1AA"
+      }
+    },
+    "respondent1Represented": "Yes",
+    "respondent1OrganisationPolicy": {
+      "OrgPolicyCaseAssignedRole": "[RESPONDENTSOLICITORONE]",
+      "Organisation": {
+        "OrganisationID": "MEVCCQF"
+      }
+    },
+    "respondentSolicitor1ServiceAddressRequired": "No",
+    "respondentSolicitor1EmailAddress": "hmcts.civil+organisation.2.solicitor.1@gmail.com",
+    "addRespondent2": "No",
+    "claimTypeUnSpec": "PERSONAL_INJURY",
+    "personalInjuryType": "ROAD_ACCIDENT",
+    "detailsOfClaim": "Performance test claim details",
+    "uploadParticularsOfClaim": "No",
+    "claimValue": {
+      "statementOfValueInPennies": "10000"
+    },
+    "claimFee": {
+      "calculatedAmountInPence": "3500",
+      "code": "FEE0202",
+      "version": "6"
+    },
+    "featureToggleWA": "Prod",
+    "uiStatementOfTruth": {
+      "name": "John Smith",
+      "role": "Solicitor"
+    }
+  },
+  "event": {
+    "id": "CREATE_CLAIM",
+    "summary": "",
+    "description": ""
+  },
+  "event_token": "#{eventToken}",
+  "ignore_warning": false
+}
