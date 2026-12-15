@@ -42,6 +42,7 @@ class CCD_PerformanceRegression extends Simulation  {
   val stTargetPerHour:Double = 800
   val etCaseworkerTargetPerHour:Double = 60
   val etCitizenTargetPerHour:Double = 60
+  val civilTargetPerHour:Double = 60
   val caseFileViewTargetPerHour:Double = 100
   val caseActivityUsers:Double = 2000
   val searchUsers:Double = 800
@@ -81,6 +82,9 @@ class CCD_PerformanceRegression extends Simulation  {
   val feedETCaseData = csv("ETCaseData.csv").random
   val feedETRespondentData = csv("ETRespondentData.csv").circular
   val feedJurisdictions = csv("Jurisdictions.csv").random
+  val feedCivilClaimantSolicitorData = csv("CivilClaimantSolicitorUserData.csv").circular
+  val feedCivilDefendantSolicitorData = csv("CivilDefendantSolicitorUserData.csv").circular
+  val feedCivilCaseworkerData = csv("CivilCaseworkerUserData.csv").circular
 
   //AAT Data
   val feedProbateUserDataAAT = csv("AATProbateUserData.csv").circular
@@ -248,6 +252,117 @@ class CCD_PerformanceRegression extends Simulation  {
       .exec(ccddatastore.IDAM_DeleteCitizenUser)
     }
 
+  // Civil (Unspecified) Scenarios
+  // The main happy path runs through claimant solicitor (create + notify), defendant solicitor
+  // (acknowledge + respond), claimant solicitor (claimant response), then caseworker (SDO onwards).
+  // Separate terminal-branch scenarios branch off from different points.
+
+  val API_CivilCreateAndProgressToDecisionOutcome = scenario("Civil - Create Claim to Decision Outcome")
+    .exitBlockOnFail {
+      exec(_.set("env", s"${env}"))
+      .exec(S2S.s2s("ccd_data"))
+      // --- Claimant Solicitor: create claim and notify ---
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateClaim)
+      .exec(ccddatastore.CCDAPI_CivilNotifyDefendantOfClaim)
+      .exec(ccddatastore.CCDAPI_CivilNotifyDefendantOfClaimDetails)
+      // --- Defendant Solicitor: acknowledge and respond ---
+      .feed(feedCivilDefendantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilAcknowledgeClaim)
+      .exec(ccddatastore.CCDAPI_CivilDefendantResponse)
+      // --- Claimant Solicitor: claimant response (proceeds to Judicial Referral) ---
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilClaimantResponse)
+      // --- Caseworker: SDO, hearing, decision outcome ---
+      .feed(feedCivilCaseworkerData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateSDO)
+      .exec(ccddatastore.CCDAPI_CivilHearingScheduled)
+      .exec(ccddatastore.CCDAPI_CivilHearingFeePaid)
+      .exec(ccddatastore.CCDAPI_CivilMoveToDecisionOutcome)
+    }
+
+  val API_CivilCreateAndStayCase = scenario("Civil - Create Claim and Stay Case")
+    .exitBlockOnFail {
+      exec(_.set("env", s"${env}"))
+      .exec(S2S.s2s("ccd_data"))
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateClaim)
+      .exec(ccddatastore.CCDAPI_CivilNotifyDefendantOfClaim)
+      .exec(ccddatastore.CCDAPI_CivilNotifyDefendantOfClaimDetails)
+      .feed(feedCivilDefendantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilAcknowledgeClaim)
+      .exec(ccddatastore.CCDAPI_CivilDefendantResponse)
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilClaimantResponse)
+      .feed(feedCivilCaseworkerData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateSDO)
+      .exec(ccddatastore.CCDAPI_CivilStayCase)
+    }
+
+  val API_CivilCreateAndSettleClaim = scenario("Civil - Create Claim and Settle")
+    .exitBlockOnFail {
+      exec(_.set("env", s"${env}"))
+      .exec(S2S.s2s("ccd_data"))
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateClaim)
+      .exec(ccddatastore.CCDAPI_CivilNotifyDefendantOfClaim)
+      .exec(ccddatastore.CCDAPI_CivilNotifyDefendantOfClaimDetails)
+      .feed(feedCivilDefendantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilAcknowledgeClaim)
+      .exec(ccddatastore.CCDAPI_CivilDefendantResponse)
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilClaimantResponse)
+      .feed(feedCivilCaseworkerData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateSDO)
+      .exec(ccddatastore.CCDAPI_CivilSettleClaim)
+    }
+
+  val API_CivilCreateAndDiscontinueClaim = scenario("Civil - Create Claim and Discontinue")
+    .exitBlockOnFail {
+      exec(_.set("env", s"${env}"))
+      .exec(S2S.s2s("ccd_data"))
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateClaim)
+      .exec(ccddatastore.CCDAPI_CivilNotifyDefendantOfClaim)
+      .exec(ccddatastore.CCDAPI_CivilNotifyDefendantOfClaimDetails)
+      .feed(feedCivilDefendantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilAcknowledgeClaim)
+      .exec(ccddatastore.CCDAPI_CivilDefendantResponse)
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilClaimantResponse)
+      .feed(feedCivilCaseworkerData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateSDO)
+      .exec(ccddatastore.CCDAPI_CivilDiscontinueClaim)
+    }
+
+  val API_CivilCreateAndCaseProceedsOffline = scenario("Civil - Create Claim and Case Proceeds Offline")
+    .exitBlockOnFail {
+      exec(_.set("env", s"${env}"))
+      .exec(S2S.s2s("ccd_data"))
+      .feed(feedCivilClaimantSolicitorData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCreateClaim)
+      .feed(feedCivilCaseworkerData)
+      .exec(IdamLogin.GetIdamToken)
+      .exec(ccddatastore.CCDAPI_CivilCaseProceedsOffline)
+    }
+
   val API_ETViewCaseAndEvents = scenario("ET View Case and Get Events")
     .exitBlockOnFail {
       exec(_.set("env", s"${env}"))
@@ -395,6 +510,13 @@ class CCD_PerformanceRegression extends Simulation  {
       API_ET1CitizenCreate.inject(simulationProfile(testType, etCitizenTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
       API_ET1SolicitorCreateProgressAndET3Response.inject(simulationProfile(testType, etCaseworkerTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
       API_ETViewCaseAndEvents.inject(simulationProfile(testType, caseFileViewTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
+
+      // Civil (Unspecified) Scenarios
+      API_CivilCreateAndProgressToDecisionOutcome.inject(simulationProfile(testType, civilTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
+      API_CivilCreateAndStayCase.inject(simulationProfile(testType, civilTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
+      API_CivilCreateAndSettleClaim.inject(simulationProfile(testType, civilTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
+      API_CivilCreateAndDiscontinueClaim.inject(simulationProfile(testType, civilTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
+      API_CivilCreateAndCaseProceedsOffline.inject(simulationProfile(testType, civilTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
       
       API_ProbateCreateCase.inject(simulationProfile(testType, probateTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),
       API_CMCCreateCase.inject(simulationProfile(testType, cmcTargetPerHour, numberOfPipelineUsers)).pauses(pauseOption),

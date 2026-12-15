@@ -2141,12 +2141,358 @@ val IDAM_DeleteCitizenUser =
   .pause(1.seconds)
 
 val IDAM_DeleteCitizenRespondentUser =
-  
+
   exec(http("DeleteUser")
     .delete(Environment.idamAPI + "/testing-support/accounts/#{citizenUsername}")
     .header("Content-Type", "application/json")
     .header("Accept", "application/json"))
-    
+
   .pause(1.seconds)
+
+  // =========================================================
+  // Civil (Unspecified) CCD API Vals
+  // Jurisdiction: CIVIL  CaseType: CIVIL
+  // =========================================================
+
+  val CCDAPI_CivilCreateClaim =
+
+    exec(http("API_Civil_GetCreateClaimToken")
+      .get(ccdDataStoreUrl + "/internal/case-types/CIVIL/event-triggers/CREATE_CLAIM?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_CreateClaim")
+      .post(ccdDataStoreUrl + "/case-types/CIVIL/cases?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_CreateClaim.json"))
+      .check(jsonPath("$.id").saveAs("caseId"))
+      .check(jsonPath("$.state").saveAs("caseState")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(session => {
+      val caseId = session("caseId").asOption[String].getOrElse("NOT SET")
+      println(s"Civil claim created - caseId: $caseId")
+      session
+    })
+
+  val CCDAPI_CivilNotifyDefendantOfClaim =
+
+    exec(http("API_Civil_GetNotifyClaimToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/NOTIFY_DEFENDANT_OF_CLAIM?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_NotifyDefendantOfClaim")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_NotifyDefendantOfClaim.json"))
+      .check(jsonPath("$.state").is("AWAITING_CASE_DETAILS_NOTIFICATION")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilNotifyDefendantOfClaimDetails =
+
+    exec(http("API_Civil_GetNotifyClaimDetailsToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/NOTIFY_DEFENDANT_OF_CLAIM_DETAILS?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_NotifyDefendantOfClaimDetails")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_NotifyDefendantOfClaimDetails.json"))
+      .check(jsonPath("$.state").is("AWAITING_RESPONDENT_ACKNOWLEDGEMENT")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilAcknowledgeClaim =
+
+    exec(http("API_Civil_GetAcknowledgeClaimToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/ACKNOWLEDGE_CLAIM?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_AcknowledgeClaim")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_AcknowledgeClaim.json"))
+      .check(status.is(201)))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilDefendantResponse =
+
+    exec(http("API_Civil_GetDefendantResponseToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/DEFENDANT_RESPONSE?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_DefendantResponse")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_DefendantResponse.json"))
+      .check(jsonPath("$.state").is("AWAITING_APPLICANT_INTENTION")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilClaimantResponse =
+
+    exec(http("API_Civil_GetClaimantResponseToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/CLAIMANT_RESPONSE?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_ClaimantResponse")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_ClaimantResponse.json"))
+      .check(jsonPath("$.state").is("JUDICIAL_REFERRAL")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilCreateSDO =
+
+    exec(_.set("hearingDate", now.plusMonths(3).format(patternDate)))
+
+    .exec(http("API_Civil_GetCreateSDOToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/CREATE_SDO?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_CreateSDO")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_CreateSDO.json"))
+      .check(jsonPath("$.state").is("CASE_PROGRESSION")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilHearingScheduled =
+
+    exec(_.set("hearingDate", now.plusMonths(3).format(patternDate)))
+
+    .exec(http("API_Civil_GetHearingScheduledToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/HEARING_SCHEDULED?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_HearingScheduled")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_HearingScheduled.json"))
+      .check(jsonPath("$.state").is("HEARING_READINESS")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilHearingFeePaid =
+
+    exec(http("API_Civil_GetHearingFeePaidToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/HEARING_FEE_PAID?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_HearingFeePaid")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_HearingFeePaid.json"))
+      .check(jsonPath("$.state").is("PREPARE_FOR_HEARING_CONDUCT_HEARING")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilMoveToDecisionOutcome =
+
+    exec(http("API_Civil_GetMoveToDecisionOutcomeToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/MOVE_TO_DECISION_OUTCOME?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_MoveToDecisionOutcome")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_MoveToDecisionOutcome.json"))
+      .check(jsonPath("$.state").is("DECISION_OUTCOME")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(session => {
+      val caseId = session("caseId").asOption[String].getOrElse("NOT SET")
+      println(s"Civil case at Decision Outcome - caseId: $caseId")
+      session
+    })
+
+  // --- Terminal branch vals ---
+
+  val CCDAPI_CivilStayCase =
+
+    exec(http("API_Civil_GetStayCaseToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/STAY_CASE?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_StayCase")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_StayCase.json"))
+      .check(jsonPath("$.state").is("CASE_STAYED")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilSettleClaim =
+
+    exec(http("API_Civil_GetSettleClaimToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/SETTLE_CLAIM_UNSPEC?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_SettleClaim")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_SettleClaim.json"))
+      .check(jsonPath("$.state").is("CASE_SETTLED")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilDiscontinueClaim =
+
+    exec(http("API_Civil_GetDiscontinueClaimToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/DISCONTINUE_CLAIM_CLAIMANT?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_DiscontinueClaim")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_DiscontinueClaim.json"))
+      .check(status.is(201)))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+  val CCDAPI_CivilCaseProceedsOffline =
+
+    exec(http("API_Civil_GetCaseProceedsOfflineToken")
+      .get(ccdDataStoreUrl + "/internal/cases/#{caseId}/event-triggers/CASE_PROCEEDS_IN_CASEMAN?ignore-warning=false")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .check(jsonPath("$.event_token").saveAs("eventToken")))
+
+    .pause(Environment.constantthinkTime.seconds)
+
+    .exec(http("API_Civil_CaseProceedsOffline")
+      .post(ccdDataStoreUrl + "/cases/#{caseId}/events")
+      .header("ServiceAuthorization", "#{ccd_dataBearerToken}")
+      .header("Authorization", "Bearer #{access_token}")
+      .header("Content-Type", "application/json")
+      .header("experimental", "true")
+      .body(ElFileBody("bodies/civil/CCD_Civil_CaseProceedsInCaseman.json"))
+      .check(jsonPath("$.state").is("PROCEEDS_IN_HERITAGE_SYSTEM")))
+
+    .pause(Environment.constantthinkTime.seconds)
 
 }
