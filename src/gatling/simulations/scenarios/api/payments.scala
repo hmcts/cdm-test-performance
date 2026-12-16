@@ -52,7 +52,7 @@ object payments {
 					.header("Authorization", "Bearer #{access_tokenPayments}")
 					.header("ServiceAuthorization", "#{civil_serviceAuthToken}")
 					.header("Content-type", "application/json")
-					.body(ElFileBody("civilBodies/AddPayment.json")))
+					.body(ElFileBody("bodies/civil/AddPayment.json")))
 			}
 
 			.pause(Environment.constantthinkTime)
